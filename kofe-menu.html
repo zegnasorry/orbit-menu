@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>ORBIT — Kofe Menyusu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #faf6f0;
+    --card: #ffffff;
+    --line: #ece2d6;
+    --ink: #2a2019;
+    --muted: #8c7d70;
+    --accent: #6d2b3a;
+    --accent-light: #8a3d4f;
+    --gold: #b3822f;
+    --cream-badge: #f3e6d4;
+    --shadow: 0 10px 26px rgba(42,32,25,0.08);
+    --radius: 22px;
+  }
+
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  html, body{
+    margin:0; padding:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+  }
+
+  header.top{
+    position: sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    width:38px; height:38px; border-radius:50%;
+    background: var(--accent);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .brand-mark svg{ width:20px; height:20px; }
+  .brand-name{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800; font-size:19px; letter-spacing:0.2px;
+    line-height:1;
+  }
+  .brand-tag{
+    font-size:11px; color:var(--muted); margin-top:2px;
+  }
+
+  .lang-switch{
+    display:flex; background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:3px; gap:2px;
+  }
+  .lang-btn{
+    border:none; background:transparent; cursor:pointer;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700; font-size:12px;
+    padding: 6px 11px; border-radius:999px;
+    color: var(--muted);
+    transition: all .2s ease;
+  }
+  .lang-btn.active{
+    background: var(--accent); color:#fff;
+  }
+
+  nav.categories{
+    display:flex; gap:18px;
+    padding: 18px 18px 6px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  nav.categories::-webkit-scrollbar{ display:none; }
+
+  .cat-item{
+    flex:0 0 auto;
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    cursor:pointer; background:none; border:none;
+    width:66px;
+  }
+  .cat-icon{
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    transition: all .2s ease;
+  }
+  .cat-icon svg{ width:24px; height:24px; stroke:var(--muted); transition: stroke .2s ease; }
+  .cat-item.active .cat-icon{
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .cat-item.active .cat-icon svg{ stroke:#fff; }
+  .cat-label{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:11.5px; font-weight:600;
+    color: var(--muted); text-align:center; line-height:1.2;
+  }
+  .cat-item.active .cat-label{ color: var(--ink); }
+
+  main{
+    max-width: 920px;
+    margin:0 auto;
+    padding: 10px 16px 130px;
+  }
+
+  .section-title{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size: 21px; font-weight:800;
+    margin: 16px 4px 14px;
+  }
+
+  .grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media(min-width:640px){ .grid{ grid-template-columns:1fr 1fr; } }
+
+  .dish{
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    display:flex; gap:14px;
+    opacity:0; transform: translateY(8px);
+    animation: rise .4s ease forwards;
+  }
+  @keyframes rise{ to{ opacity:1; transform:translateY(0);} }
+
+  .dish-badge{
+    flex:0 0 auto;
+    width:64px; height:64px; border-radius:18px;
+    background: var(--cream-badge);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .dish-badge svg{ width:30px; height:30px; stroke:var(--accent); }
+
+  .dish-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .dish-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .dish h3{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size: 15.5px; font-weight:700; margin:0; line-height:1.3;
+  }
+  .dish .terkib{ font-size:12.5px; color:var(--muted); line-height:1.45; }
+
+  .dish-bottom{
+    margin-top:6px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .dish .price{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800; font-size: 14.5px; color: var(--gold);
+  }
+
+  .add-btn{
+    width:30px; height:30px; border-radius:50%;
+    border:none; background: var(--accent); color:#fff;
+    font-size:17px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: transform .15s ease;
+  }
+  .add-btn:active{ transform: scale(0.88); }
+
+  .stepper{
+    display:flex; align-items:center; gap:9px;
+    background: var(--accent); border-radius:999px; padding:4px 8px;
+  }
+  .stepper button{
+    width:22px; height:22px; border-radius:50%; border:none;
+    background: rgba(255,255,255,0.22); color:#fff;
+    font-size:14px; cursor:pointer; line-height:1;
+  }
+  .stepper span{
+    font-family:'Plus Jakarta Sans', sans-serif; font-weight:700;
+    min-width:14px; text-align:center; color:#fff; font-size:13px;
+  }
+
+  .cart-bar{
+    position:fixed; left:16px; right:16px; bottom:16px;
+    z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    background: var(--accent); color:#fff;
+    padding: 15px 20px; border-radius:18px;
+    box-shadow: 0 14px 30px rgba(109,43,58,0.4);
+    cursor:pointer;
+    transition: opacity .25s ease, transform .25s ease;
+    max-width: 888px; margin: 0 auto;
+  }
+  .cart-bar.hidden{ opacity:0; transform: translateY(90px); pointer-events:none; }
+  .cart-bar .left{ display:flex; align-items:center; gap:10px; }
+  .cart-bar .count{
+    background: rgba(255,255,255,0.22);
+    width:26px; height:26px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; font-size:13px;
+  }
+  .cart-bar .label{ font-family:'Plus Jakarta Sans', sans-serif; font-weight:700; font-size:14px; }
+  .cart-bar .total{ font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; font-size:15px; }
+
+  .sheet-overlay{
+    position:fixed; inset:0; background: rgba(30,20,15,0.45);
+    z-index:30; opacity:0; pointer-events:none; transition: opacity .3s ease;
+  }
+  .sheet-overlay.open{ opacity:1; pointer-events:auto; }
+
+  .sheet{
+    position:fixed; left:0; right:0; bottom:0;
+    z-index:31;
+    background: var(--bg);
+    border-radius: 26px 26px 0 0;
+    max-height: 80vh;
+    display:flex; flex-direction:column;
+    transform: translateY(102%);
+    transition: transform .35s cubic-bezier(.2,.9,.25,1);
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+  }
+  .sheet.open{ transform: translateY(0); }
+  .sheet-handle{ width:40px; height:4px; border-radius:999px; background: var(--line); margin: 12px auto 4px; }
+  .sheet-header{ display:flex; justify-content:space-between; align-items:center; padding: 10px 22px 6px; }
+  .sheet-header h2{ font-family:'Plus Jakarta Sans', sans-serif; font-size:19px; font-weight:800; margin:0; }
+  .sheet-close{ background:var(--card); border:1px solid var(--line); width:32px; height:32px; border-radius:50%; color:var(--muted); font-size:15px; cursor:pointer; }
+  .sheet-items{ overflow-y:auto; padding: 8px 22px; flex:1; }
+  .sheet-item{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 13px 0; border-bottom: 1px solid var(--line);
+    font-size:14px;
+  }
+  .sheet-item .name{ font-family:'Plus Jakarta Sans', sans-serif; font-weight:700; }
+  .sheet-item .sub{ font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .sheet-item .amount{ font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; color:var(--gold); }
+
+  .sheet-footer{ padding:16px 22px 26px; border-top:1px solid var(--line); }
+  .sheet-total{ display:flex; justify-content:space-between; font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; font-size:17px; margin-bottom:14px; }
+  .sheet-total b{ color: var(--gold); }
+  .waiter-btn{
+    width:100%; padding:16px; border-radius:16px; border:none;
+    background: var(--accent); color:#fff;
+    font-family:'Plus Jakarta Sans', sans-serif; font-weight:700; font-size:14.5px;
+    cursor:pointer;
+  }
+
+  .empty-cart{ text-align:center; color:var(--muted); padding:40px 10px; font-size:14px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .dish{ animation:none; opacity:1; transform:none; }
+    .cart-bar, .sheet{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v6a4 4 0 0 0 4 4h5a4 4 0 0 0 4-4V9"/><path d="M8 3c0 1-1 1-1 2s1 1 1 2M12 3c0 1-1 1-1 2s1 1 1 2"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">ORBIT</div>
+      <div class="brand-tag" data-i18n="tagline"></div>
+    </div>
+  </div>
+  <div class="lang-switch" id="langSwitch"></div>
+</header>
+
+<nav class="categories" id="categories"></nav>
+
+<main id="menu"></main>
+
+<div class="cart-bar hidden" id="cartBar">
+  <div class="left">
+    <div class="count" id="cartCount">0</div>
+    <div class="label" id="cartLabel"></div>
+  </div>
+  <div class="total" id="cartTotal">0,00 ₼</div>
+</div>
+
+<div class="sheet-overlay" id="overlay"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <h2 data-i18n="orderTitle"></h2>
+    <button class="sheet-close" id="sheetClose">✕</button>
+  </div>
+  <div class="sheet-items" id="sheetItems"></div>
+  <div class="sheet-footer">
+    <div class="sheet-total">
+      <span data-i18n="total"></span>
+      <b id="sheetTotal">0,00 ₼</b>
+    </div>
+    <button class="waiter-btn" id="waiterBtn" data-i18n="showOrder"></button>
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  coffee: '<path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v6a4 4 0 0 0 4 4h5a4 4 0 0 0 4-4V9"/><path d="M8 3c0 1-1 1-1 2s1 1 1 2M12 3c0 1-1 1-1 2s1 1 1 2"/>',
+  cold: '<path d="M12 2v20M6 6l12 12M18 6L6 18M3 12h18"/>',
+  tea: '<path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v6a4 4 0 0 0 4 4h5a4 4 0 0 0 4-4V9"/><path d="M9 4c1.5 1 1.5 2 0 3"/>',
+  dessert: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="9" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor"/>',
+  sandwich: '<path d="M3 11l9-7 9 7"/><path d="M4 11h16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3z"/><path d="M4 16l1 4h14l1-4"/>',
+  salad: '<path d="M4 12a8 8 0 0 1 16 0z"/><path d="M4 12h16"/><path d="M12 12V6"/><path d="M8 6c0-1.5 2-2 4-2s4 .5 4 2"/>',
+  hookah: '<path d="M9 3c0 1.5 2 1.5 2 3s-2 1.5-2 3"/><ellipse cx="12" cy="12" rx="4" ry="2.5"/><path d="M12 14.5V19M8 21h8"/><path d="M16 11l4-2"/>'
+};
+
+const I18N = {
+  tagline: { az:"Kofe & Nargilə Bar — Rəqəmsal Menyu", ru:"Кофе-бар — Цифровое меню", en:"Coffee & Hookah Bar — Digital Menu" },
+  cart: { az:"Səbət", ru:"Корзина", en:"Cart" },
+  orderTitle: { az:"Sifarişiniz", ru:"Ваш заказ", en:"Your order" },
+  total: { az:"Cəmi", ru:"Итого", en:"Total" },
+  showOrder: { az:"Sifarişi göstər", ru:"Показать заказ", en:"Show order" },
+  emptyCart: { az:"Səbətiniz boşdur. Menyudan seçim edin.", ru:"Корзина пуста. Выберите что-нибудь из меню.", en:"Your cart is empty. Pick something from the menu." },
+  addBtn: { az:"Əlavə et", ru:"Добавить", en:"Add" }
+};
+
+const MENU = {
+  categories: [
+    { id:"coffee", icon:"coffee", name:{ az:"Qəhvələr", ru:"Кофе", en:"Coffee" } },
+    { id:"cold", icon:"cold", name:{ az:"Soyuq içkilər", ru:"Холодные напитки", en:"Cold drinks" } },
+    { id:"tea", icon:"tea", name:{ az:"Çaylar", ru:"Чай", en:"Tea" } },
+    { id:"dessert", icon:"dessert", name:{ az:"Şirniyyatlar", ru:"Десерты", en:"Desserts" } },
+    { id:"sandwich", icon:"sandwich", name:{ az:"Sendviçlər", ru:"Сэндвичи", en:"Sandwiches" } },
+    { id:"salad", icon:"salad", name:{ az:"Salatlar", ru:"Салаты", en:"Salads" } },
+    { id:"hookah", icon:"hookah", name:{ az:"Nargilə", ru:"Кальян", en:"Hookah" } },
+  ],
+  items: {
+    coffee: [
+      { n:{az:"Espresso",ru:"Эспрессо",en:"Espresso"}, t:{az:"Qatı və gur dadlı klassik atış",ru:"Насыщенный классический шот",en:"Bold classic shot"}, p:3.5 },
+      { n:{az:"Americano",ru:"Американо",en:"Americano"}, t:{az:"Espresso, isti su, yumşaq dad",ru:"Эспрессо и горячая вода",en:"Espresso with hot water"}, p:4.0 },
+      { n:{az:"Cappuccino",ru:"Капучино",en:"Cappuccino"}, t:{az:"Espresso, süd köpüyü, kakao tozu",ru:"Эспрессо, молочная пена, какао",en:"Espresso, milk foam, cocoa"}, p:5.0 },
+      { n:{az:"Latte",ru:"Латте",en:"Latte"}, t:{az:"Espresso, bol süd, incə köpük",ru:"Эспрессо, много молока, лёгкая пена",en:"Espresso, extra milk, light foam"}, p:5.5 },
+      { n:{az:"Flat White",ru:"Флэт Уайт",en:"Flat White"}, t:{az:"Qatı espresso, ipək süd köpüyü",ru:"Крепкий эспрессо, шёлковая пена",en:"Strong espresso, silky milk foam"}, p:5.5 },
+      { n:{az:"Karamel Latte",ru:"Карамельный латте",en:"Caramel Latte"}, t:{az:"Espresso, karamel sirobu, süd",ru:"Эспрессо, карамельный сироп, молоко",en:"Espresso, caramel syrup, milk"}, p:6.5 },
+    ],
+    cold: [
+      { n:{az:"Cold Brew",ru:"Колд Брю",en:"Cold Brew"}, t:{az:"12 saat soyuq dəmlənmiş, buzlu",ru:"12 часов холодного заваривания",en:"12-hour cold steeped, iced"}, p:6.0 },
+      { n:{az:"Iced Latte",ru:"Айс Латте",en:"Iced Latte"}, t:{az:"Buzlu espresso, süd, vanil",ru:"Эспрессо со льдом, молоко, ваниль",en:"Iced espresso, milk, vanilla"}, p:6.5 },
+      { n:{az:"Iced Karamel Macchiato",ru:"Айс Карамель Макиато",en:"Iced Caramel Macchiato"}, t:{az:"Vanil sirobu, espresso, karamel",ru:"Ванильный сироп, эспрессо, карамель",en:"Vanilla syrup, espresso, caramel"}, p:7.0 },
+      { n:{az:"Ev limonadı",ru:"Домашний лимонад",en:"House Lemonade"}, t:{az:"Nar və ya nanə ilə, təzə sıxılmış",ru:"С гранатом или мятой",en:"Pomegranate or mint, fresh-pressed"}, p:5.0 },
+    ],
+    tea: [
+      { n:{az:"Qara çay",ru:"Чёрный чай",en:"Black Tea"}, t:{az:"Ənənəvi armudu stəkanda",ru:"В традиционном стакане-армуду",en:"Served in a traditional armudu glass"}, p:2.5 },
+      { n:{az:"Yaşıl çay",ru:"Зелёный чай",en:"Green Tea"}, t:{az:"Yasəmən aromalı",ru:"С ароматом жасмина",en:"Jasmine scented"}, p:3.0 },
+      { n:{az:"Nanə-limon çayı",ru:"Чай с мятой и лимоном",en:"Mint-Lemon Tea"}, t:{az:"Təzə nanə, limon dilimi",ru:"Свежая мята, долька лимона",en:"Fresh mint, lemon slice"}, p:3.5 },
+      { n:{az:"Matcha Latte",ru:"Матча Латте",en:"Matcha Latte"}, t:{az:"Yaponiya matçası, isti süd köpüyü",ru:"Японская матча, тёплая молочная пена",en:"Japanese matcha, warm milk foam"}, p:6.5 },
+    ],
+    dessert: [
+      { n:{az:"Şokoladlı fondan",ru:"Шоколадный фондан",en:"Chocolate Fondant"}, t:{az:"İsti mərkəzli, dondurma ilə",ru:"Тёплая начинка, с мороженым",en:"Warm centre, served with ice cream"}, p:7.5 },
+      { n:{az:"Nyu-York çizkeyki",ru:"Чизкейк Нью-Йорк",en:"New York Cheesecake"}, t:{az:"Krem pendir, sarı kökə əsası",ru:"Сливочный сыр, песочная основа",en:"Cream cheese, shortbread base"}, p:6.5 },
+      { n:{az:"Tiramisu",ru:"Тирамису",en:"Tiramisu"}, t:{az:"Mascarpone, espresso bisküvi",ru:"Маскарпоне, бисквит с эспрессо",en:"Mascarpone, espresso-soaked biscuit"}, p:7.0 },
+      { n:{az:"Croissant",ru:"Круассан",en:"Croissant"}, t:{az:"Kərəyağlı, çıtır qabıqlı",ru:"Сливочный, хрустящий",en:"Buttery, flaky"}, p:4.0 },
+    ],
+    sandwich: [
+      { n:{az:"Toyuqlu club sendviç",ru:"Клаб-сэндвич с курицей",en:"Chicken Club Sandwich"}, t:{az:"Qrilə toyuq, bekon, kahı, pomidor",ru:"Курица гриль, бекон, салат, помидор",en:"Grilled chicken, bacon, lettuce, tomato"}, p:9.0 },
+      { n:{az:"Vegan sendviç",ru:"Веган-сэндвич",en:"Vegan Sandwich"}, t:{az:"Avokado, göy otlar, hummus",ru:"Авокадо, зелень, хумус",en:"Avocado, herbs, hummus"}, p:8.0 },
+      { n:{az:"Falafel wrap",ru:"Фалафель ролл",en:"Falafel Wrap"}, t:{az:"Hummus, təzə tərəvəzlər",ru:"Хумус, свежие овощи",en:"Hummus, fresh vegetables"}, p:7.5 },
+    ],
+    salad: [
+      { n:{az:"Sezar salatı",ru:"Салат Цезарь",en:"Caesar Salad"}, t:{az:"Toyuq, parmezan, krutonlar",ru:"Курица, пармезан, гренки",en:"Chicken, parmesan, croutons"}, p:8.5 },
+      { n:{az:"Yunan salatı",ru:"Греческий салат",en:"Greek Salad"}, t:{az:"Feta pendiri, zeytun, tərəvəz",ru:"Сыр фета, оливки, овощи",en:"Feta cheese, olives, vegetables"}, p:7.5 },
+      { n:{az:"Kinoa salatı",ru:"Салат с киноа",en:"Quinoa Salad"}, t:{az:"Kinoa, nar dənəsi, göy otlar",ru:"Киноа, гранат, зелень",en:"Quinoa, pomegranate, herbs"}, p:8.0 },
+    ],
+    hookah: [
+      { n:{az:"Klassik nargilə (alma-nanə)",ru:"Классика (яблоко-мята)",en:"Classic (apple-mint)"}, t:{az:"Ənənəvi qarışıq, yumşaq tüstü",ru:"Традиционная смесь, мягкий дым",en:"Traditional mix, smooth smoke"}, p:25.0 },
+      { n:{az:"Meyvəli mix nargilə",ru:"Фруктовый микс",en:"Fruit Mix"}, t:{az:"Seçilmiş meyvə qarışığı",ru:"Подобранная смесь фруктов",en:"Curated fruit blend"}, p:28.0 },
+      { n:{az:"Premium nargilə",ru:"Премиум кальян",en:"Premium Hookah"}, t:{az:"Tütün növü seçimi ilə",ru:"С выбором табака",en:"With tobacco selection"}, p:32.0 },
+    ],
+  }
+};
+
+let lang = "az";
+let activeCat = MENU.categories[0].id;
+const cart = {};
+
+const catsEl = document.getElementById('categories');
+const menuEl = document.getElementById('menu');
+const cartBar = document.getElementById('cartBar');
+const cartCount = document.getElementById('cartCount');
+const cartLabel = document.getElementById('cartLabel');
+const cartTotal = document.getElementById('cartTotal');
+const overlay = document.getElementById('overlay');
+const sheet = document.getElementById('sheet');
+const sheetItems = document.getElementById('sheetItems');
+const sheetTotal = document.getElementById('sheetTotal');
+
+function fmt(n){ return n.toFixed(2).replace('.', ',') + ' ₼'; }
+function tr(key){ return I18N[key][lang]; }
+
+function renderStaticText(){
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = tr(el.dataset.i18n);
+  });
+  cartLabel.textContent = tr('cart');
+}
+
+function renderLangSwitch(){
+  const el = document.getElementById('langSwitch');
+  el.innerHTML = '';
+  [['az','AZ'],['ru','RU'],['en','EN']].forEach(([code, label]) => {
+    const btn = document.createElement('button');
+    btn.className = 'lang-btn' + (code === lang ? ' active' : '');
+    btn.textContent = label;
+    btn.onclick = () => { lang = code; renderAll(); };
+    el.appendChild(btn);
+  });
+}
+
+function renderCats(){
+  catsEl.innerHTML = '';
+  MENU.categories.forEach(cat => {
+    const item = document.createElement('button');
+    item.className = 'cat-item' + (cat.id === activeCat ? ' active' : '');
+    item.innerHTML = `
+      <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[cat.icon]}</svg></div>
+      <div class="cat-label">${cat.name[lang]}</div>
+    `;
+    item.onclick = () => { activeCat = cat.id; renderCats(); renderMenu(); };
+    catsEl.appendChild(item);
+  });
+}
+
+function renderMenu(){
+  menuEl.innerHTML = '';
+  const cat = MENU.categories.find(c => c.id === activeCat);
+  const title = document.createElement('div');
+  title.className = 'section-title';
+  title.textContent = cat.name[lang];
+  menuEl.appendChild(title);
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+
+  MENU.items[activeCat].forEach((item, i) => {
+    const key = activeCat + '|' + item.n.az;
+    const card = document.createElement('div');
+    card.className = 'dish';
+    card.style.animationDelay = (i * 0.04) + 's';
+
+    const qty = cart[key]?.qty || 0;
+
+    card.innerHTML = `
+      <div class="dish-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[cat.icon]}</svg></div>
+      <div class="dish-body">
+        <div class="dish-top"><h3>${item.n[lang]}</h3></div>
+        <div class="terkib">${item.t[lang]}</div>
+        <div class="dish-bottom">
+          <span class="price">${fmt(item.p)}</span>
+          <div class="dish-actions" data-key="${key}"></div>
+        </div>
+      </div>
+    `;
+
+    renderActions(card.querySelector('.dish-actions'), key, item, qty);
+    grid.appendChild(card);
+  });
+
+  menuEl.appendChild(grid);
+}
+
+function renderActions(container, key, item, qty){
+  if(qty > 0){
+    container.innerHTML = `
+      <div class="stepper">
+        <button data-act="minus">−</button>
+        <span>${qty}</span>
+        <button data-act="plus">+</button>
+      </div>
+    `;
+    container.querySelector('[data-act="minus"]').onclick = () => changeQty(key, item, -1);
+    container.querySelector('[data-act="plus"]').onclick = () => changeQty(key, item, 1);
+  } else {
+    container.innerHTML = `<button class="add-btn">+</button>`;
+    container.querySelector('.add-btn').onclick = () => changeQty(key, item, 1);
+  }
+}
+
+function changeQty(key, item, delta){
+  if(!cart[key]) cart[key] = { item, qty:0 };
+  cart[key].qty += delta;
+  if(cart[key].qty <= 0) delete cart[key];
+  renderMenu();
+  renderCartBar();
+}
+
+function cartTotals(){
+  let count = 0, total = 0;
+  Object.values(cart).forEach(c => { count += c.qty; total += c.qty * c.item.p; });
+  return { count, total };
+}
+
+function renderCartBar(){
+  const { count, total } = cartTotals();
+  if(count === 0){ cartBar.classList.add('hidden'); return; }
+  cartBar.classList.remove('hidden');
+  cartCount.textContent = count;
+  cartTotal.textContent = fmt(total);
+}
+
+function renderSheet(){
+  const entries = Object.entries(cart);
+  if(entries.length === 0){
+    sheetItems.innerHTML = `<div class="empty-cart">${tr('emptyCart')}</div>`;
+  } else {
+    sheetItems.innerHTML = entries.map(([key, c]) => `
+      <div class="sheet-item">
+        <div>
+          <div class="name">${c.item.n[lang]}</div>
+          <div class="sub">${c.qty} × ${fmt(c.item.p)}</div>
+        </div>
+        <div class="amount">${fmt(c.qty * c.item.p)}</div>
+      </div>
+    `).join('');
+  }
+  const { total } = cartTotals();
+  sheetTotal.textContent = fmt(total);
+}
+
+function openSheet(){ renderSheet(); overlay.classList.add('open'); sheet.classList.add('open'); }
+function closeSheet(){ overlay.classList.remove('open'); sheet.classList.remove('open'); }
+
+cartBar.onclick = openSheet;
+overlay.onclick = closeSheet;
+document.getElementById('sheetClose').onclick = closeSheet;
+document.getElementById('waiterBtn').onclick = () => renderSheet();
+
+function renderAll(){
+  renderStaticText();
+  renderLangSwitch();
+  renderCats();
+  renderMenu();
+  renderCartBar();
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
